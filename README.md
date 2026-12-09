@@ -16,6 +16,8 @@ ZIP dataset RSNA v2 sekitar 10 GB dan dibutuhkan saat penyiapan. Kalau pengunduh
 
 **Ensemble Bram tiga model** menjadi model utama. Keluaran kontinu mendapat **MAE 4,2496 bulan** pada 200 radiograf tes konsensus RSNA. Analisis galat per usia tulang dan jenis kelamin memakai 2.523 prediksi kontinu pada validasi internal FP. [Laporan Hasil Final FP](docs/Hasil_Final_FP.md) · [Presentasi PDF](docs/presentasi/Komputasi_Biomedik_Kelompok_2_Final.pdf) · [PPTX](docs/presentasi/Komputasi_Biomedik_Kelompok_2_Final.pptx)
 
+Kurva training, distribusi galat, dan perbandingan model tersedia juga sebagai grafik di laporan. [Visualisasi lengkap](docs/Hasil_Final_FP.md#visualisasi-lengkap)
+
 FP memakai split terkunci dengan 10.088 citra latih dan 2.523 citra validasi. Target MAE adalah maksimal 4 bulan.
 
 [Contoh paper Word](docs/Paper_Kelompok_2_RSNA.docx) · [Panduan pengisian, materi PPT, dan referensi](docs/Panduan_Paper_RSNA.md)

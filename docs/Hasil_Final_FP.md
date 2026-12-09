@@ -47,6 +47,68 @@ MAE tertinggi teramati pada usia tulang 108–143 bulan. Prediksi kontinu berada
 
 Adaptasi memakai 800 citra pengembangan lain dan berhenti pada epoch 8. Perbandingan berpasangan di RSNA200 memberi ΔMAE +0,0667 bulan dengan IK 95% −0,0447 hingga +0,1802. Varian lima fold memberi ΔMAE FP −0,0305 bulan dengan IK 95% −0,0908 hingga +0,0321. [Catatan eksperimen](Eksperimen.md)
 
+## Visualisasi lengkap
+
+Slide 22–27 memuat komposisi dataset, empat tahap prapemrosesan pada radiograf yang sama, serta kurva pelatihan baseline, ablasi, lima fold, dan adaptasi 2.000 citra. Slide 28–35 memuat analisis keluaran model dan perbandingan kandidat. Ketiga contoh Grad-CAM ada di slide 19. [Presentasi PDF](presentasi/Komputasi_Biomedik_Kelompok_2_Final.pdf) · [PowerPoint](presentasi/Komputasi_Biomedik_Kelompok_2_Final.pptx)
+
+### Proporsi prediksi pada setiap ambang
+
+| Galat absolut | Validasi internal FP | Tes konsensus RSNA |
+| --- | ---: | ---: |
+| ≤3 bulan | 825 / 2.523 (32,7%) | 92 / 200 (46,0%) |
+| ≤6 bulan | 1.495 / 2.523 (59,3%) | 144 / 200 (72,0%) |
+| ≤12 bulan | 2.234 / 2.523 (88,5%) | 195 / 200 (97,5%) |
+| ≤24 bulan | 2.481 / 2.523 (98,3%) | 200 / 200 (100,0%) |
+
+![Kurva kumulatif galat absolut untuk validasi FP dan tes konsensus RSNA](presentasi/visualisasi/kurva-toleransi.png)
+
+<details>
+<summary>Komposisi dataset dan kurva training</summary>
+
+Distribusi dinormalisasi berdasarkan jumlah citra masing-masing partisi. Keempat partisi memiliki ID citra terpisah. [Dataset RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pediatric-bone-age-challenge-2017)
+
+![Porsi kelompok usia tulang dan jenis kelamin pada empat partisi RSNA](presentasi/visualisasi/komposisi-rsna.png)
+
+![MAE validasi per epoch untuk baseline MobileNet, dengan dan tanpa metadata jenis kelamin](presentasi/visualisasi/training-baseline.png)
+
+![MAE pengembangan per epoch untuk kontrol serta dua resep prapemrosesan Bram](presentasi/visualisasi/training-ablasi.png)
+
+![MAE pengembangan per epoch pada lima fold Bram](presentasi/visualisasi/training-lima-fold.png)
+
+![Riwayat adaptasi 2.000 citra dengan checkpoint yang dipilih pada epoch lima](presentasi/visualisasi/training-2k.png)
+
+Titik pada kurva menandai checkpoint yang dipilih. Adaptasi memilih epoch 5 dengan MAE 4,73 bulan pada 800 citra pengembangan. Lima fold memakai set pengembangan berbeda pada tiap fold. [Catatan eksperimen](Eksperimen.md)
+
+</details>
+
+<details>
+<summary>Prediksi, distribusi galat, dan analisis subkelompok</summary>
+
+![Prediksi kontinu terhadap label usia tulang untuk setiap radiograf](presentasi/visualisasi/prediksi-dan-label.png)
+
+![Histogram prediksi dikurangi label, dalam bulan](presentasi/visualisasi/histogram-galat.png)
+
+![Plot Bland–Altman dengan rerata galat dan batas kesepakatan deskriptif](presentasi/visualisasi/kesepakatan-prediksi.png)
+
+![Peta MAE, galat bertanda, dan jumlah citra menurut usia tulang dan jenis kelamin](presentasi/visualisasi/galat-usia-dan-kelamin.png)
+
+Rata-rata galat kontinu adalah −0,32 bulan pada validasi FP dan +0,51 bulan pada tes RSNA. Pada tabel silang usia dan jenis kelamin dalam validasi FP, MAE tertinggi tercatat pada laki-laki usia tulang 72–107 bulan sebesar 8,06 bulan dari 184 citra. Ukuran sel terkecil adalah 31 citra. Hasil kelompok bersifat deskriptif.
+
+</details>
+
+<details>
+<summary>Kontribusi ensemble, atlas, dan pilihan model</summary>
+
+![MAE kontinu cabang Bram, rata-rata dua model kampanye, dan ensemble rilis](presentasi/visualisasi/komponen-ensemble.png)
+
+![Perubahan MAE dan RMSE dari keluaran kontinu ke keluaran atlas dengan interval bootstrap](presentasi/visualisasi/efek-atlas.png)
+
+![Perubahan MAE adaptasi 2.000 citra dan lima fold terhadap model pembanding pada set yang sama](presentasi/visualisasi/selisih-kandidat.png)
+
+Pada validasi internal FP, atlas mengubah MAE sebesar −0,380 bulan dan RMSE sebesar +0,383 bulan. Pada tes konsensus RSNA, perubahannya +0,717 bulan untuk MAE dan +0,923 bulan untuk RMSE. Interval pada grafik atlas memakai 5.000 pengambilan ulang berpasangan tingkat radiograf. Grafik kandidat memakai interval berpasangan yang tersimpan dalam log masing-masing percobaan. [Model utama dan checksum](Release_Model_Terbaik.json)
+
+</details>
+
 ## Jalankan model utama
 
 Ekstrak `model-terbaik-rsna.zip` di direktori utama repo. Setelah memasang dependensi, jalankan keluaran kontinu seperti pada tes RSNA200. [Unduh model](https://github.com/jejow/fp-rsna-kelompok-2/releases/download/v0.1.2-preview.1/model-terbaik-rsna.zip) · [Panduan instalasi](Panduan_Run_Training.md#jalankan-demo-di-pc)
