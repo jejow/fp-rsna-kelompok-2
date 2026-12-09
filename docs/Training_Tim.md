@@ -1,12 +1,13 @@
 # Training tim
 
-## Anggota menjalankan sendiri
+## Anggota menjalankan dari PC sendiri
 
-1. Buka notebook dari rilis dan login dengan akun Google yang akan menjalankan training.
-2. Pilih GPU, isi `RUN_ID`, lalu jalankan sel. Hasil dan checkpoint tersimpan di `MyDrive/FP_RSNA_Bram/hasil/<RUN_ID>`.
-3. Lampirkan ringkasan MAE, konfigurasi, dan tautan file hasil pada pull request atau issue percobaan. Beri akses Drive sesuai kebutuhan tim.
+1. Pilih [notebook lewat browser](Panduan_Run_Training.md#training-di-colab-lewat-browser) atau [Colab CLI dari terminal](Panduan_Run_Training.md#training-colab-dari-terminal-pc-anggota). Pada Windows, gunakan Ubuntu di WSL untuk jalur CLI.
+2. Otorisasi akun Google yang akan memakai kuota GPU. CLI menyimpan otorisasi pada PC anggota dan meminta login ulang jika sesi kedaluwarsa.
+3. Pilih runtime GPU dan isi `RUN_ID` unik. Buat ID berbeda untuk setiap run yang berjalan bersamaan. Hasil dan checkpoint ada di `MyDrive/FP_RSNA_Bram/hasil/<RUN_ID>`.
+4. Setelah evaluasi, bagikan MAE, konfigurasi, split, dan tautan file hasil di issue percobaan atau pull request. Beri akses Drive pada anggota yang perlu melihat file tersebut.
 
-[Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.0/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Panduan berbagi notebook](https://research.google.com/colaboratory/faq.html)
+[Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Panduan berbagi notebook](https://research.google.com/colaboratory/faq.html)
 
 ## Training menggunakan kuota pemilik
 

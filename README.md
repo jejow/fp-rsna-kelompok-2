@@ -2,11 +2,13 @@
 
 Proyek Komputasi Biomedik untuk estimasi usia tulang dari radiograf tangan dan jenis kelamin. Prediksi dilaporkan dalam bulan.
 
-[Buka notebook training di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.0/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Unduh model dan checkpoint](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
+[Panduan lengkap run dan training](docs/Panduan_Run_Training.md) · [Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Unduh model dan checkpoint](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
 
 ## Jalankan training
 
-Buka notebook, pilih runtime GPU, lalu jalankan sel sesuai urutan. Notebook memasang dependensi, mengambil checkpoint, menyiapkan RSNA versi 2, dan menyimpan cadangan serta log ke Google Drive akun yang menjalankan. Gunakan folder hasil dan `RUN_ID` yang sama untuk melanjutkan eksperimen. Pilih ID berbeda untuk eksperimen yang ingin disimpan terpisah.
+Buka notebook, pilih runtime GPU, isi `RUN_ID`, lalu jalankan semua sel. Notebook memasang dependensi, mengambil checkpoint, menyiapkan RSNA versi 2, dan menyimpan log serta checkpoint di Drive. Untuk mulai dari bobot ImageNet, pilih ID baru dan aktifkan `DARI_AWAL`.
+
+Anggota tim juga bisa menjalankan notebook dari terminal laptop dengan Colab CLI. Gunakan WSL saat memakai Windows. Untuk latihan tanpa Colab, jalankan trainer pada GPU NVIDIA dengan CUDA. [Panduan terminal Colab](docs/Panduan_Run_Training.md#training-colab-dari-terminal-pc-anggota) · [Training lokal](docs/Panduan_Run_Training.md#training-di-pc-dengan-gpu-nvidia)
 
 ZIP dataset RSNA v2 sekitar 10 GB dan dibutuhkan saat penyiapan. Kalau pengunduhan otomatis gagal, unduh ZIP versi 2 dari Kaggle, lalu letakkan `rsna-v2.zip` di folder `MyDrive/FP_RSNA_Bram`. [RSNA Bone Age v2 di Kaggle](https://www.kaggle.com/datasets/kmader/rsna-bone-age/versions/2)
 

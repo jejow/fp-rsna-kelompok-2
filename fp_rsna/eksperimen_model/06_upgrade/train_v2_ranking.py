@@ -60,7 +60,7 @@ def objective(pred, aux, target, ages, centers, method):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive-link", required=True, type=Path)
+    parser.add_argument("--archive-link", type=Path)
     args = parser.parse_args()
     campaign.ARCHIVE_LINK = args.archive_link
     campaign.ARMS = (
