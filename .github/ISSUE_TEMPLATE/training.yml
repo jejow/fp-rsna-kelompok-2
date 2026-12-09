@@ -1,0 +1,27 @@
+name: Permintaan training
+description: Ajukan run untuk ditinjau pemilik kuota
+title: "[Training] "
+assignees:
+  - jejow
+body:
+  - type: input
+    id: run_id
+    attributes:
+      label: ID run
+      placeholder: bram-01
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Tujuan eksperimen
+      description: Jelaskan metode, preprocessing, dan hasil yang ingin dibandingkan.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Konfigurasi dan estimasi kebutuhan GPU
+      description: Sebutkan checkpoint, setelan, dan kriteria berhenti.
+    validations:
+      required: true

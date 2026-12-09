@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.1
+opencv-python-headless>=4.8
+requests>=2.31
+filelock>=3.13
+torch>=2.4
+torchvision>=0.19

@@ -1,0 +1,22 @@
+{
+  "assets": {
+    "bram-checkpoints.zip": {
+      "bytes": 103281212,
+      "sha256": "5ad7e2a9482d6806a59118270996dc8836c3008bceb259726a61cee0e8f12073"
+    },
+    "kandidat.zip": {
+      "bytes": 218727594,
+      "sha256": "053e94f6d1b26e3ac3ec6a878d08f889d653a869bdffbf34543ee5f1e225274c"
+    },
+    "model-t02.zip": {
+      "bytes": 103825332,
+      "sha256": "6e25b3d06cfe43da52b91f817803b72b8796f21a36692070122e3479723a4024"
+    }
+  },
+  "folds": {
+    "preprocess_augment-fold1": 6.526066605234288,
+    "control-fold1": 7.173780352438406
+  },
+  "active": null,
+  "mae": 5.945699564011098
+}

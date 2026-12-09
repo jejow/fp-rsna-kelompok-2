@@ -1,0 +1,58 @@
+{
+  "architecture": "MobileNetV3-Small",
+  "pretrained_weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+  "runtime_device": "cpu",
+  "pytorch_version": "2.11.0+cpu",
+  "seed": 42,
+  "image_size": 224,
+  "epochs_limit": 18,
+  "early_stopping_patience": 4,
+  "n_train": 10088,
+  "n_internal_validation": 2523,
+  "n_rsna_holdout": 1425,
+  "median_prediction_months": 132.0,
+  "median_validation_mae_months": 33.11137534680935,
+  "median_holdout_mae_months": 33.40210526315789,
+  "candidates": {
+    "image_only": {
+      "best_epoch": 7,
+      "epochs_run": 11,
+      "validation": {
+        "n": 2523,
+        "mae_months": 15.618451211077327,
+        "rmse_months": 20.054525368822617,
+        "bias_months": 1.533577163399943,
+        "within_12_months_pct": 47.16607213634562
+      }
+    },
+    "image_and_sex": {
+      "best_epoch": 8,
+      "epochs_run": 12,
+      "validation": {
+        "n": 2523,
+        "mae_months": 13.463057458660597,
+        "rmse_months": 17.742620860762184,
+        "bias_months": -1.0802787602349402,
+        "within_12_months_pct": 55.0931430836306
+      }
+    }
+  },
+  "selected_variant": "image_and_sex",
+  "rsna_holdout": {
+    "n": 1425,
+    "mae_months": 17.205160104851974,
+    "rmse_months": 22.297564424401585,
+    "bias_months": -1.2571332376045092,
+    "within_12_months_pct": 42.526315789473685,
+    "mae_ci95_months": [
+      16.48621975975706,
+      17.95590058811924
+    ]
+  },
+  "sources": {
+    "training_images": "wootthikraisoising/boneage-224",
+    "training_labels": "kmader/rsna-bone-age",
+    "official_validation_mirror": "arafat7r5/rsna-bone-age-dataset-02"
+  },
+  "elapsed_seconds": 481.46
+}
