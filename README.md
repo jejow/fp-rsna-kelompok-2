@@ -2,7 +2,7 @@
 
 Proyek Komputasi Biomedik untuk estimasi usia tulang dari radiograf tangan dan jenis kelamin. Prediksi dilaporkan dalam bulan.
 
-[Unduh model terbaik sementara](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1) · [Panduan run dan training](docs/Panduan_Run_Training.md) · [Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Checkpoint training](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
+[Unduh model utama FP](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1) · [Panduan run dan training](docs/Panduan_Run_Training.md) · [Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Checkpoint training](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
 
 ## Jalankan training
 
@@ -12,7 +12,9 @@ Anggota tim juga bisa menjalankan notebook dari terminal laptop dengan Colab CLI
 
 ZIP dataset RSNA v2 sekitar 10 GB dan dibutuhkan saat penyiapan. Kalau pengunduhan otomatis gagal, unduh ZIP versi 2 dari Kaggle, lalu letakkan `rsna-v2.zip` di folder `MyDrive/FP_RSNA_Bram`. [RSNA Bone Age v2 di Kaggle](https://www.kaggle.com/datasets/kmader/rsna-bone-age/versions/2)
 
-## Hasil internal
+## Hasil Final FP
+
+**Ensemble Bram tiga model** menjadi model utama. Keluaran kontinu mendapat **MAE 4,2496 bulan** pada 200 radiograf tes konsensus RSNA. Analisis galat per usia tulang dan jenis kelamin memakai 2.523 prediksi kontinu pada validasi internal FP. [Laporan Hasil Final FP](docs/Hasil_Final_FP.md) · [Presentasi PDF](docs/presentasi/Komputasi_Biomedik_Kelompok_2_Final.pdf) · [PPTX](docs/presentasi/Komputasi_Biomedik_Kelompok_2_Final.pptx)
 
 FP memakai split terkunci dengan 10.088 citra latih dan 2.523 citra validasi. Target MAE adalah maksimal 4 bulan.
 
@@ -27,7 +29,7 @@ FP memakai split terkunci dengan 10.088 citra latih dan 2.523 citra validasi. Ta
 | Bram preprocessing + augmentasi | 6,5261 | Pengembangan fold pertama, 2.018 citra |
 | Bram kontrol | 7,1738 | Pengembangan fold pertama, 2.018 citra |
 
-Rilis sementara memadukan ResNet50, ConvNeXt-Tiny kampanye, dan ConvNeXt-Tiny dengan preprocessing serta augmentasi Bram. Setiap komponen berbobot sepertiga. MAE FP bersifat eksploratif karena validasi internal juga dipakai untuk pemilihan model. Training ensemble lima fold masih berlangsung. [Catatan eksperimen](docs/Eksperimen.md)
+Rilis memadukan ResNet50, ConvNeXt-Tiny kampanye, dan ConvNeXt-Tiny dengan preprocessing serta augmentasi Bram. Setiap komponen berbobot sepertiga. MAE FP bersifat eksploratif karena validasi internal juga dipakai untuk pemilihan model. Varian lima fold memperoleh 5,7642 bulan dengan atlas pada validasi internal FP. [Catatan eksperimen](docs/Eksperimen.md) · [Hasil dan batas interpretasi](docs/Hasil_Final_FP.md)
 
 ## Demo lokal
 
@@ -36,10 +38,10 @@ Pasang Python 3.11 atau lebih baru dengan Tkinter. Simpan `model-terbaik-rsna.zi
 ```text
 python -m pip install -r requirements-bram.txt Pillow
 python -m zipfile -e model-terbaik-rsna.zip .
-python fp_rsna/demo.py --model bram-ensemble
+python fp_rsna/demo.py --model bram-ensemble --continuous
 ```
 
-Pilih citra rontgen tangan dan jenis kelamin pada anotasi. Demo menampilkan prediksi dalam bulan. Gunakan `--continuous` pada preset `bram-ensemble` untuk keluaran kontinu seperti evaluasi RSNA200. Jalankan `python fp_rsna/demo.py --model baseline` untuk demo CNN awal.
+Pilih citra rontgen tangan dan jenis kelamin pada anotasi. Perintah di atas memakai keluaran kontinu seperti evaluasi RSNA200. Untuk keluaran atlas, jalankan `python fp_rsna/demo.py --model bram-ensemble`. Preset `baseline` menjalankan MobileNetV3-Small.
 
 `notebooks/` juga memuat notebook baseline dan notebook Kaggle yang digunakan dalam FP. Kode, split, dan pembanding berada di `fp_rsna/`. Bobot Bram, kandidat ensemble, dan model T02 tersedia pada halaman rilis.
 

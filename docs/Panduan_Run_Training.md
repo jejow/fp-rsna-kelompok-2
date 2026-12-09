@@ -22,12 +22,12 @@ $python = ".\.venv\Scripts\python.exe"
 
 Di jendela demo, pilih citra PNG, JPEG, atau TIFF. Isi jenis kelamin jika diminta. Estimasi tampil dalam bulan. Bobot baseline sudah tersedia di `fp_rsna/hasil/model_final.pt`.
 
-Untuk memakai model dengan MAE internal FP terendah yang telah diverifikasi, unduh paket rilis sementara dan ekstrak dari direktori utama repo. Preset ini memakai atlas σ = 4. Tambahkan `--continuous` untuk keluaran seperti pada evaluasi 200 radiograf tes konsensus RSNA. [Rilis model terbaik sementara](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1) · [Checksum SHA-256](Release_Model_Terbaik.json)
+Untuk memakai model utama FP, unduh paket rilis dan ekstrak dari direktori utama repo. Perintah ini memakai prediksi kontinu seperti pada tes 200 radiograf konsensus RSNA. Pilihan atlas σ = 4 tersedia melalui `--model bram-ensemble`. [Rilis model utama](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1) · [Checksum SHA-256](Release_Model_Terbaik.json) · [Hasil Final FP](Hasil_Final_FP.md)
 
 ```powershell
 curl.exe --fail --location --output model-terbaik-rsna.zip https://github.com/jejow/fp-rsna-kelompok-2/releases/download/v0.1.2-preview.1/model-terbaik-rsna.zip
 & $python -m zipfile -e model-terbaik-rsna.zip .
-& $python fp_rsna/demo.py --model bram-ensemble
+& $python fp_rsna/demo.py --model bram-ensemble --continuous
 ```
 
 Untuk memakai ensemble ResNet50 dan ConvNeXt dengan atlas, unduh `kandidat.zip` dari rilis. Berikan ZIP langsung ke demo. [Rilis model v0.1.0](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0)
