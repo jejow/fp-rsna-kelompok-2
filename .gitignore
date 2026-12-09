@@ -12,6 +12,8 @@ kaggle.json
 /cache_bram/
 /checkpoint_bram/
 /hasil_lanjutan/
+/model-terbaik/
+/model-terbaik-rsna.zip
 /fp_rsna/eksperimen_model/06_upgrade/hasil_bram/
 /fp_rsna/eksperimen_model/06_upgrade/hasil_training/
 /fp_rsna/eksperimen_model/05_training_tim/hasil/

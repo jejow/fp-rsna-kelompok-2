@@ -4,6 +4,7 @@ import gc
 import hashlib
 import itertools
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -95,9 +96,14 @@ def make_patches(root, frame, *, min_offset=.125):
     return positions, patches, index
 
 
-def metric_predictions(values, sex, priors):
+def metric_predictions(values, sex, priors, *, sigma=8.):
+    if not math.isfinite(sigma) or sigma <= 0:
+        raise ValueError("Atlas sigma must be positive and finite.")
     ages = np.arange(241, dtype=np.float64)
-    mass = np.exp(-.5 * ((values[:, None] - ages) / 8.)**2) * priors[sex]
+    distance = np.square(values[:, None] - ages)
+    distance -= distance.min(axis=1, keepdims=True)
+    with np.errstate(over="ignore"):
+        mass = np.exp(-.5 * (np.sqrt(distance) / sigma)**2) * priors[sex]
     median = (mass.cumsum(1) >= mass.sum(1)[:, None] * .5).argmax(1)
     return median
 

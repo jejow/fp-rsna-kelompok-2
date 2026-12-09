@@ -1,6 +1,7 @@
 """Inference from a completed RSNA fine-tuning campaign archive."""
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -26,8 +27,29 @@ def default_campaign_archive():
     return next((path for path in candidates if path.is_file()), candidates[0])
 
 
+def radiograph_pixels(image):
+    pixels = np.asarray(image)
+    if pixels.ndim != 2 or image.mode == "P":
+        pixels = np.asarray(image.convert("L"))
+    if pixels.dtype not in (np.uint8, np.uint16):
+        pixels = np.ascontiguousarray(pixels, dtype=np.float32)
+    if pixels.size == 0 or not np.isfinite(pixels).all() or pixels.min() == pixels.max():
+        raise ValueError("Citra harus berisi rontgen dengan intensitas yang bervariasi.")
+    return pixels
+
+
+def guarded_input(pixels, crop, audit, *, min_offset=.125):
+    width, height, x, y, x2, y2, _, inverted = audit
+    if use_full_view(width, height, x, y, x2, y2, min_offset=min_offset):
+        return full_view(pixels, bool(inverted))
+    return crop
+
+
 class CampaignEstimator:
-    def __init__(self, path, device="cpu"):
+    def __init__(self, path, device="cpu", *, atlas_sigma=8.):
+        if not math.isfinite(atlas_sigma) or atlas_sigma <= 0:
+            raise ValueError("Sigma atlas harus positif dan terbatas.")
+        self.atlas_sigma = atlas_sigma
         self.members = []
         self.priors = None
         with ZipFile(path) as archive:
@@ -52,21 +74,19 @@ class CampaignEstimator:
                     raise ValueError("Prior atlas dalam arsip tidak valid.")
                 self.priors = priors
 
+    def predict_continuous(self, crops, guarded_views, sex):
+        parts = [member.predict(guarded_views if guarded else crops, sex)
+                 for member, guarded in self.members]
+        return np.mean(parts, axis=0, dtype=np.float64)
+
     def predict(self, image, male):
         if male not in (0, 1):
             raise ValueError("Pilih jenis kelamin untuk menghitung estimasi.")
-        pixels = np.asarray(image)
-        if pixels.ndim != 2 or image.mode == "P":
-            pixels = np.asarray(image.convert("L"))
-        pixels = np.ascontiguousarray(pixels, dtype=np.float32) if pixels.dtype not in (np.uint8, np.uint16) else pixels
-        if pixels.size == 0 or not np.isfinite(pixels).all() or pixels.min() == pixels.max():
-            raise ValueError("Citra harus berisi rontgen dengan intensitas yang bervariasi.")
+        pixels = radiograph_pixels(image)
         crop, audit = prepare_native.hand_view(pixels)
-        width, height, x, y, x2, y2, _, inverted = audit
-        guarded_view = full_view(pixels, bool(inverted)) if use_full_view(width, height, x, y, x2, y2) else crop
+        guarded = guarded_input(pixels, crop, audit)
         sex = np.asarray([male], dtype=np.int64)
-        parts = [member.predict((guarded_view if guarded else crop)[None], sex)
-                 for member, guarded in self.members]
-        continuous = np.mean(parts, axis=0, dtype=np.float64)
-        prediction = continuous if self.priors is None else metric_predictions(continuous, sex, self.priors)
+        continuous = self.predict_continuous(crop[None], guarded[None], sex)
+        prediction = (continuous if self.priors is None else
+                      metric_predictions(continuous, sex, self.priors, sigma=self.atlas_sigma))
         return float(prediction[0])

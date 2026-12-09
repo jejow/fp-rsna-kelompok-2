@@ -16,9 +16,11 @@ from bone_age import load_estimator, predict_image
 OUTPUTS = Path(__file__).resolve().parent / "hasil"
 EXAMPLES = OUTPUTS / "examples"
 EXPERIMENT_MODELS = OUTPUTS.parent / "eksperimen_model" / "hasil" / "models"
+BEST_MODEL_DIR = OUTPUTS.parents[1] / "model-terbaik"
 MODEL_PRESETS = {
     "baseline": (OUTPUTS / "model_final.pt", "MobileNet baseline RSNA"),
     "ensemble": (None, "Ensemble ResNet50 + ConvNeXt dengan atlas"),
+    "bram-ensemble": (None, "Ensemble ResNet50 + dua ConvNeXt dengan atlas"),
 }
 BACKGROUND = "#0d1725"
 PANEL = "#172538"
@@ -190,16 +192,29 @@ def main():
     parser.add_argument("--model", choices=MODEL_PRESETS, default="baseline",
                         help="Pilih checkpoint yang digunakan untuk menghitung semua prediksi.")
     parser.add_argument("--checkpoint", type=Path, help="Lokasi checkpoint atau kandidat.zip.")
+    parser.add_argument("--bram-dir", type=Path, default=BEST_MODEL_DIR, help="Folder hasil ekstraksi model-terbaik-rsna.zip.")
+    parser.add_argument("--continuous", action="store_true", help="Gunakan prediksi kontinu pada model bram-ensemble.")
     args = parser.parse_args()
+    if args.continuous and args.model != "bram-ensemble":
+        parser.error("--continuous memerlukan --model bram-ensemble.")
     checkpoint, model_name = MODEL_PRESETS[args.model]
     torch.set_num_threads(2)
     root = tk.Tk()
     try:
-        if args.model == "ensemble":
+        if args.model in {"ensemble", "bram-ensemble"}:
             sys.path.insert(0, str(EXPERIMENT_MODELS.parents[1] / "06_upgrade"))
-            from predict_campaign import CampaignEstimator, default_campaign_archive
-            checkpoint = args.checkpoint or default_campaign_archive()
-            predict, use_sex = CampaignEstimator(checkpoint).predict, True
+            if args.model == "bram-ensemble":
+                from predict_bram_ensemble import BramCampaignEstimator
+                checkpoint = args.bram_dir
+                estimator = BramCampaignEstimator.from_release(checkpoint, campaign=args.checkpoint,
+                                                               use_atlas=not args.continuous)
+                if args.continuous:
+                    model_name = "Ensemble ResNet50 + dua ConvNeXt"
+            else:
+                from predict_campaign import CampaignEstimator, default_campaign_archive
+                checkpoint = args.checkpoint or default_campaign_archive()
+                estimator = CampaignEstimator(checkpoint)
+            predict, use_sex = estimator.predict, True
         else:
             checkpoint = args.checkpoint or checkpoint
             model, payload = load_estimator(checkpoint)

@@ -1,0 +1,35 @@
+{
+  "tag": "v0.1.2-preview.1",
+  "asset": {
+    "name": "model-terbaik-rsna.zip",
+    "bytes": 271854668,
+    "sha256": "5307f1d4fa6b1bb698c95a15a7662b282f264e4e746a975fed6685c14b1a31a3"
+  },
+  "checkpoints": {
+    "kandidat.zip": {
+      "bytes": 218727594,
+      "sha256": "053e94f6d1b26e3ac3ec6a878d08f889d653a869bdffbf34543ee5f1e225274c"
+    },
+    "preprocess_augment-fold1.pt": {
+      "bytes": 55700766,
+      "sha256": "54675e12cf2626b844bfcef0e11d88f6aeea1a1d40e503f04f029cc3f0056e99"
+    },
+    "regional_heads.pt": {
+      "bytes": 1612941,
+      "sha256": "8170b10e49fc9e5b1e7bd07429dac52ea98ef328924debfd88c49b3e9d67e703"
+    }
+  },
+  "results": {
+    "fp_internal": {
+      "n": 2523,
+      "mae_months": 5.7946888624653194,
+      "prediction": "atlas",
+      "atlas_sigma_months": 4
+    },
+    "rsna200_consensus": {
+      "n": 200,
+      "mae_months": 4.249604061476389,
+      "prediction": "continuous"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Proyek Komputasi Biomedik untuk estimasi usia tulang dari radiograf tangan dan jenis kelamin. Prediksi dilaporkan dalam bulan.
 
-[Panduan lengkap run dan training](docs/Panduan_Run_Training.md) · [Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Unduh model dan checkpoint](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
+[Unduh model terbaik sementara](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1) · [Panduan run dan training](docs/Panduan_Run_Training.md) · [Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Checkpoint training](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
 
 ## Jalankan training
 
@@ -14,29 +14,32 @@ ZIP dataset RSNA v2 sekitar 10 GB dan dibutuhkan saat penyiapan. Kalau pengunduh
 
 ## Hasil internal
 
-FP memakai split terkunci dengan 10.088 citra latih dan 2.523 citra validasi. Target MAE adalah di bawah 4 bulan.
+FP memakai split terkunci dengan 10.088 citra latih dan 2.523 citra validasi. Target MAE adalah maksimal 4 bulan.
 
 [Contoh paper Word](docs/Paper_Kelompok_2_RSNA.docx) · [Panduan pengisian, materi PPT, dan referensi](docs/Panduan_Paper_RSNA.md)
 
 | Model atau varian | MAE dalam bulan | Evaluasi |
 | --- | ---: | --- |
+| **Ensemble tiga model Bram + atlas σ = 4** | **5,7947** | Validasi internal FP, 2.523 citra |
+| Ensemble tiga model Bram, keluaran kontinu | 4,2496 | Tes konsensus RSNA, 200 citra |
 | Ensemble ResNet50 dan ConvNeXt + atlas | 5,9457 | Validasi internal FP, 2.523 citra |
 | Pembanding T02 + atlas | 6,0947 | Validasi internal FP, 2.523 citra |
 | Bram preprocessing + augmentasi | 6,5261 | Pengembangan fold pertama, 2.018 citra |
 | Bram kontrol | 7,1738 | Pengembangan fold pertama, 2.018 citra |
 
-MAE ensemble bersifat eksploratif karena validasi internal juga dipakai untuk pemilihan model. Evaluasi akhir Bram menunggu ensemble lima fold. [Catatan eksperimen](docs/Eksperimen.md)
+Rilis sementara memadukan ResNet50, ConvNeXt-Tiny kampanye, dan ConvNeXt-Tiny dengan preprocessing serta augmentasi Bram. Setiap komponen berbobot sepertiga. MAE FP bersifat eksploratif karena validasi internal juga dipakai untuk pemilihan model. Training ensemble lima fold masih berlangsung. [Catatan eksperimen](docs/Eksperimen.md)
 
 ## Demo lokal
 
-Pasang Python 3.11 atau lebih baru dengan Tkinter dan gunakan `requirements-bram.txt`. Unduh `kandidat.zip` dari rilis. [Instalasi PyTorch](https://pytorch.org/get-started/locally/) · [Rilis model](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0)
+Pasang Python 3.11 atau lebih baru dengan Tkinter. Simpan `model-terbaik-rsna.zip` di direktori utama repo dan jalankan perintah berikut. ZIP berisi ketiga aset bobot yang dibutuhkan preset `bram-ensemble`. [Unduh ZIP model](https://github.com/jejow/fp-rsna-kelompok-2/releases/download/v0.1.2-preview.1/model-terbaik-rsna.zip) · [Checksum SHA-256](docs/Release_Model_Terbaik.json)
 
 ```text
 python -m pip install -r requirements-bram.txt Pillow
-python fp_rsna/demo.py --model ensemble --checkpoint kandidat.zip
+python -m zipfile -e model-terbaik-rsna.zip .
+python fp_rsna/demo.py --model bram-ensemble
 ```
 
-Pilih citra rontgen tangan dan jenis kelamin pada anotasi. Demo menampilkan prediksi dalam bulan. Jalankan `python fp_rsna/demo.py --model baseline` untuk demo CNN awal.
+Pilih citra rontgen tangan dan jenis kelamin pada anotasi. Demo menampilkan prediksi dalam bulan. Gunakan `--continuous` pada preset `bram-ensemble` untuk keluaran kontinu seperti evaluasi RSNA200. Jalankan `python fp_rsna/demo.py --model baseline` untuk demo CNN awal.
 
 `notebooks/` juga memuat notebook baseline dan notebook Kaggle yang digunakan dalam FP. Kode, split, dan pembanding berada di `fp_rsna/`. Bobot Bram, kandidat ensemble, dan model T02 tersedia pada halaman rilis.
 

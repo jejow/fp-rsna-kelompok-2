@@ -83,6 +83,11 @@ def augment(images):
     return torch.where(sharpen, (variation + .5 * high_frequency).clamp(0, 1), variation)
 
 
+def image_tensor(pixels, device):
+    images = torch.from_numpy(pixels).to(device).unsqueeze(1).float().div_(255)
+    return F.interpolate(images, (SIZE, SIZE), mode="bilinear", align_corners=False, antialias=True)
+
+
 class Images:
     def __init__(self, frame, control, standardized, device):
         self.control = control
@@ -96,9 +101,7 @@ class Images:
 
     def batch(self, ids, recipe, *, training=False):
         source = self.control if recipe == "control" else self.standardized
-        images = torch.from_numpy(source[ids]).to(self.device).unsqueeze(1).float().div_(255)
-        images = F.interpolate(images, (SIZE, SIZE), mode="bilinear",
-                               align_corners=False, antialias=True)
+        images = image_tensor(source[ids], self.device)
         if training and recipe == "preprocess_augment":
             images = augment(images)
         return ((images - self.mean) / self.std).contiguous(memory_format=torch.channels_last)
