@@ -16,6 +16,8 @@ ZIP dataset RSNA v2 sekitar 10 GB dan dibutuhkan saat penyiapan. Kalau pengunduh
 
 FP memakai split terkunci dengan 10.088 citra latih dan 2.523 citra validasi. Target MAE adalah di bawah 4 bulan.
 
+[Contoh paper Word](docs/Paper_Kelompok_2_RSNA.docx) · [Panduan pengisian, materi PPT, dan referensi](docs/Panduan_Paper_RSNA.md)
+
 | Model atau varian | MAE dalam bulan | Evaluasi |
 | --- | ---: | --- |
 | Ensemble ResNet50 dan ConvNeXt + atlas | 5,9457 | Validasi internal FP, 2.523 citra |
