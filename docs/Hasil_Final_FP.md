@@ -12,7 +12,7 @@ Model menggabungkan prediksi ResNet50 `warm-guard`, ConvNeXt-Tiny `convnext-512`
 | Validasi internal FP | 2.523 | Kontinu | 6,1745 | 8,3219 |
 | Validasi internal FP | 2.523 | Atlas σ = 4 bulan | 5,7947 | 8,7054 |
 
-RSNA merilis 12.611 citra latih, 1.425 citra validasi resmi, dan 200 citra tes. Tim membagi 12.611 citra latih menjadi 10.088 pengembangan dan 2.523 validasi internal. Label tes 200 citra berasal dari rata-rata berbobot enam penilai. Validasi FP pernah dipakai pada iterasi pemilihan model, sehingga skornya bersifat eksploratif. Target awal MAE ≤ 4 bulan pada split FP berjarak 1,79 bulan dari hasil model utama dengan atlas. [Unduh dataset dan anotasi RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pediatric-bone-age-challenge-2017) · [Halabi dkk., RSNA Pediatric Bone Age Machine Learning Challenge](https://doi.org/10.1148/radiol.2018180736) · [Protokol tes konsensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6884060/)
+RSNA merilis 12.611 citra latih, 1.425 citra validasi resmi, dan 200 citra tes. Tim membagi 12.611 citra latih menjadi 10.088 pengembangan dan 2.523 validasi internal. Label tes 200 citra berasal dari rata-rata berbobot enam penilaian. Validasi FP pernah dipakai pada iterasi pemilihan model, sehingga skornya bersifat eksploratif. Target awal MAE ≤ 4 bulan pada split FP berjarak 1,79 bulan dari hasil model utama dengan atlas. [Unduh dataset dan anotasi RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pediatric-bone-age-challenge-2017) · [Halabi dkk., RSNA Pediatric Bone Age Machine Learning Challenge](https://doi.org/10.1148/radiol.2018180736) · [Protokol tes konsensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6884060/)
 
 ## Galat menurut usia tulang dan jenis kelamin
 

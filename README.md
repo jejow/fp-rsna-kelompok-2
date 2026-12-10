@@ -2,6 +2,8 @@
 
 Proyek Komputasi Biomedik untuk estimasi usia tulang dari radiograf tangan dan jenis kelamin. Prediksi dilaporkan dalam bulan.
 
+[Coba demo prediksi di browser](https://jejow.github.io/fp-rsna-kelompok-2/) · [Kode demo web](site/)
+
 [Unduh model utama FP](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1) · [Panduan run dan training](docs/Panduan_Run_Training.md) · [Buka notebook di Colab](https://colab.research.google.com/github/jejow/fp-rsna-kelompok-2/blob/v0.1.1/notebooks/Lanjutkan_Bram_Colab.ipynb) · [Checkpoint training](https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.0) · [Alur kerja tim](docs/Training_Tim.md)
 
 ## Jalankan training
