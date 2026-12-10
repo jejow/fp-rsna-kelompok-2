@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112849">
+  <title>Estimasi Usia Tulang · Kelompok 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header><div class="wrap mast"><span class="signature">Komputasi Biomedik <span>·</span> Kelompok 2</span>
+    <a href="https://github.com/jejow/fp-rsna-kelompok-2/blob/main/docs/Hasil_Final_FP.md">Laporan FP ↗</a></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Estimasi usia tulang</h1>
+      <p>Masukkan radiograf tangan dan anotasi jenis kelamin. Ensemble menghitung prediksi langsung di browser.</p>
+    </div>
+    <div class="workspace">
+      <form class="card" id="form">
+        <div class="heading"><h2>Radiograf masukan</h2><button type="button" class="secondary" id="sample" disabled>Coba contoh RSNA</button></div>
+        <label class="file" for="file"><strong>Pilih citra</strong><span id="filename">PNG, JPEG, atau TIFF · maksimum 20 MB</span></label>
+        <input id="file" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/tiff,.png,.jpg,.jpeg,.tif,.tiff" aria-label="Pilih radiograf tangan">
+        <div class="stage"><img id="preview" alt="Pratinjau radiograf" hidden><span id="empty">Pratinjau radiograf</span></div>
+        <div class="fields">
+          <label>Jenis kelamin pada anotasi<select id="sex" required><option value="">Pilih anotasi</option><option value="0">Perempuan</option><option value="1">Laki-laki</option></select></label>
+          <label>Usia tulang referensi <small>opsional</small><input id="reference" type="number" min="0" max="240" step="any" placeholder="Bulan"></label>
+        </div>
+        <button id="predict" type="submit" disabled>Jalankan prediksi</button>
+        <p class="hint">Bobot model diunduh saat prediksi pertama<span id="size"></span>. Citra diproses di perangkat ini.</p>
+        <p id="status" role="status" aria-live="polite">Menyiapkan demo…</p>
+        <progress id="progress" max="100" hidden aria-label="Progres unduhan bobot"></progress>
+      </form>
+      <section class="card result" aria-labelledby="result-title">
+        <h2 id="result-title">Hasil prediksi</h2>
+        <p class="metric"><output id="age" aria-live="polite">—</output> <span>bulan</span></p>
+        <p id="difference" class="hint">Isi usia referensi untuk menghitung galat absolut.</p>
+        <h3>Prediksi tiap anggota</h3>
+        <p id="empty-chart" class="hint">Grafik muncul setelah inferensi.</p>
+        <div id="chart" hidden>
+          <div class="axis"><span>0</span><span>60</span><span>120</span><span>180</span><span>240 bln</span></div>
+          <div id="bars"></div>
+        </div>
+        <dl class="bench"><div><dt>Tes konsensus RSNA</dt><dd>4,2496 <span>bulan MAE · 200 citra</span></dd></div>
+        <div><dt>Validasi internal FP</dt><dd>6,1745 <span>bulan MAE · 2.523 citra</span></dd></div></dl>
+        <p class="hint">Metrik di atas berasal dari evaluasi rilis dengan keluaran kontinu.</p>
+        <details class="hint">
+          <summary>Bagaimana data evaluasi dibagi?</summary>
+          <p>Kelompok menyisihkan 2.523 citra dari data latih resmi untuk membandingkan kandidat FP. Tes resmi RSNA menyediakan 200 citra terpisah. Label usianya memakai rata-rata berbobot dari enam penilaian. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6358027/">Protokol tes</a></p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><p>Demo pendidikan untuk estimasi usia tulang. Gunakan radiograf tanpa identitas pasien.</p>
+    <p>Contoh bersumber dari <a href="https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pediatric-bone-age-challenge-2017">RSNA Pediatric Bone Age Challenge</a>. <a href="https://doi.org/10.1148/radiol.2018180736">Halabi dkk.</a> · <a href="https://github.com/jejow/fp-rsna-kelompok-2/releases/tag/v0.1.2-preview.1">Rilis model</a></p></footer>
+</body>
+</html>
